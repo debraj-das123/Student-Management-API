@@ -1,0 +1,186 @@
+Student Management System – API Documentation
+
+1. Project Overview
+
+The Student Management System is a RESTful API application developed using Java and Spring Boot. It provides CRUD (Create, Read, Update, Delete) operations to manage student records.
+
+The application uses PostgreSQL as its database and Docker for containerization.
+
+2. Technology Stack
+
+- Java
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Maven
+- Docker
+- Docker Compose
+- Postman
+
+3. Base URL
+
+http://localhost:8080
+
+4. API Endpoints
+
+The following endpoints are assumed examples. Adjust them to match your actual Spring Boot controller mappings.
+
+4.1 Create Student
+
+HTTP Method: POST
+
+Endpoint:
+
+/api/students
+
+Description: Creates a new student record.
+
+Request Body:
+
+{
+  "name": "Rahul Das",
+  "email": "rahul@gmail.com",
+  "age": 21
+}
+
+Success Response: 201 Created
+
+{
+  "id": 1,
+  "name": "Rahul Das",
+  "email": "rahul@gmail.com",
+  "age": 21
+}
+
+4.2 Get All Students
+
+HTTP Method: GET
+
+Endpoint:
+
+/api/students
+
+Description: Retrieves all student records.
+
+Success Response: 200 OK
+
+[
+  {
+    "id": 1,
+    "name": "Rahul Das",
+    "email": "rahul@gmail.com",
+    "age": 21
+  }
+]
+
+4.3 Get Student By ID
+
+HTTP Method: GET
+
+Endpoint:
+
+/api/students/{id}
+
+Description: Retrieves a student using their unique ID.
+
+Example:
+
+/api/students/1
+
+Success Response: 200 OK
+
+4.4 Update Student
+
+HTTP Method: PUT
+
+Endpoint:
+
+/api/students/{id}
+
+Description: Updates an existing student record.
+
+Request Body:
+
+{
+  "name": "Rahul Kumar",
+  "email": "rahulkumar@gmail.com",
+  "age": 22
+}
+
+Success Response: 200 OK
+
+4.5 Delete Student
+
+HTTP Method: DELETE
+
+Endpoint:
+
+/api/students/{id}
+
+Description: Deletes a student record using their ID.
+
+Success Response: 204 No Content
+
+5. HTTP Status Codes
+
+Status Code| Description
+200 OK| Request successful
+201 Created| Student created successfully
+204 No Content| Student deleted successfully
+400 Bad Request| Invalid request data
+404 Not Found| Student not found
+500 Internal Server Error| Unexpected server error
+
+6. Database
+
+Database: PostgreSQL
+
+The application uses Spring Data JPA to communicate with PostgreSQL and manage student records.
+
+7. Docker Setup
+
+The application supports containerized execution using Docker and Docker Compose.
+
+Build and start containers:
+
+docker compose up --build -d
+
+Check running containers:
+
+docker compose ps
+
+Stop containers:
+
+docker compose down
+
+8. API Testing
+
+All REST API endpoints can be tested using Postman.
+
+Test the following operations:
+
+- Create a student.
+- Retrieve all students.
+- Retrieve a student by ID.
+- Update student information.
+- Delete a student.
+
+9. Project Architecture
+
+The application follows a layered architecture:
+
+- Controller Layer – Handles incoming HTTP requests.
+- Service Layer – Contains business logic.
+- Repository Layer – Handles database operations.
+- Entity Layer – Represents database entities.
+- DTO Layer – Transfers data between application layers.
+- Mapper Layer – Converts entities and DTOs.
+- Exception Handling – Handles application errors globally.
+
+10. Author
+
+Developed as a Java Spring Boot backend project.
+
+Project: Student Management System
+
+Purpose: Demonstrating REST API development, database integration, layered architecture, and Docker containerization.
